@@ -1,50 +1,365 @@
 .container {
-  max-width: var(--max-width);
-  margin: 0 auto;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1a0033 0%, #2d1b69 30%, #ff1493 100%);
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
   padding: 2rem;
 }
 
-.header {
-  margin-bottom: 2rem;
+.cursorSparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: all 0.1s ease-out;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
 }
 
-.header h1 {
-  font-size: 2.5rem;
-  font-weight: 700;
+.gridBackground {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255, 20, 147, 0.3) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.3) 2px, transparent 2px);
+  background-size: 100px 100px;
+  background-position: center bottom;
+  transform: perspective(500px) rotateX(60deg);
+  transform-origin: bottom;
+  animation: gridMove 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes gridMove {
+  0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+  100% { transform: perspective(500px) rotateX(60deg) translateY(100px); }
+}
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 100;
+  animation: scanlineFlicker 0.1s infinite;
+}
+
+@keyframes scanlineFlicker {
+  0%, 100% { opacity: 0.05; }
+  50% { opacity: 0.1; }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 10;
+}
+
+.blobHeart1 {
+  position: absolute;
+  top: -60px;
+  left: 10%;
+  width: 70px;
+  height: auto;
+  transform: rotate(-25deg) scale(0.9);
+  opacity: 0.8;
+  z-index: 5;
+  filter: hue-rotate(10deg) saturate(1.2);
+}
+
+.blobHeart2 {
+  position: absolute;
+  top: 20px;
+  right: 8%;
+  width: 60px;
+  height: auto;
+  transform: rotate(35deg) scale(1.1);
+  opacity: 0.75;
+  z-index: 5;
+  filter: hue-rotate(-15deg) saturate(1.3);
+}
+
+.blobHeart3 {
+  position: absolute;
+  bottom: -40px;
+  left: 15%;
+  width: 55px;
+  height: auto;
+  transform: rotate(-15deg) scale(0.85);
+  opacity: 0.7;
+  z-index: 5;
+  filter: hue-rotate(20deg) saturate(1.1);
+}
+
+.glitchTitle {
+  font-family: var(--font-geist-mono);
+  font-size: clamp(2rem, 8vw, 4rem);
+  font-weight: 900;
+  color: #ff1493;
+  text-shadow: 
+    0 0 10px #ff1493,
+    0 0 20px #ff1493,
+    0 0 30px #ff1493,
+    3px 3px 0 #00ffff,
+    -3px -3px 0 #ffff00;
+  letter-spacing: 0.1em;
+  margin: 0;
+  animation: glitch 3s infinite;
+  position: relative;
+}
+
+.glitchTitle::before,
+.glitchTitle::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitchTitle::before {
+  color: #00ffff;
+  animation: glitchTop 2s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+  text-shadow: 2px 0 #00ffff;
+}
+
+.glitchTitle::after {
+  color: #ffff00;
+  animation: glitchBottom 2.5s infinite;
+  clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+  text-shadow: -2px 0 #ffff00;
+}
+
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(-2px, 2px); }
+  94% { transform: translate(2px, -2px); }
+  96% { transform: translate(-2px, -2px); }
+}
+
+@keyframes glitchTop {
+  0%, 90%, 100% { transform: translate(0); }
+  91% { transform: translate(3px, 0); }
+  93% { transform: translate(-3px, 0); }
+}
+
+@keyframes glitchBottom {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(-3px, 0); }
+  94% { transform: translate(3px, 0); }
+}
+
+.subtitle {
+  font-family: var(--font-geist-mono);
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  color: #00ffff;
+  text-shadow: 
+    0 0 5px #00ffff,
+    0 0 10px #00ffff;
+  letter-spacing: 0.3em;
+  margin-top: 1rem;
+  font-weight: 300;
+}
+
+.main {
+  flex: 1;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 2rem;
-  margin-top: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  justify-items: center;
+  width: 100%;
 }
 
 .card {
-  padding: 1.5rem;
-  border-radius: var(--border-radius);
-  background: rgba(0, 0, 0, 0.02);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  transition: all 0.2s ease;
+  position: relative;
+  background: rgba(13, 0, 26, 0.4);
+  backdrop-filter: blur(10px);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  overflow: visible;
   text-decoration: none;
-  color: inherit;
+  color: #fff;
   cursor: pointer;
-  display: block;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 8px 32px rgba(255, 20, 147, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.cardSparkles {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: auto;
+  opacity: 0;
+  transform: scale(0.8) rotate(15deg);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.card:hover .cardSparkles {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 20, 147, 0.1) 0%, 
+    transparent 50%, 
+    rgba(0, 255, 255, 0.1) 100%);
+  opacity: 0.3;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.cardGlow {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 20, 147, 0.4),
+    rgba(0, 255, 255, 0.4),
+    rgba(138, 43, 226, 0.4),
+    rgba(255, 20, 147, 0.4)
+  );
+  background-size: 300% 300%;
+  border-radius: 12px;
+  z-index: -1;
+  opacity: 0;
+  animation: borderRotate 4s linear infinite;
+  transition: opacity 0.3s ease;
+}
+
+@keyframes borderRotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.card:hover .cardGlow {
+  opacity: 0.3;
 }
 
 .card:hover {
-  background: rgba(0, 0, 0, 0.04);
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.005);
+  background: rgba(45, 27, 105, 0.45);
+  backdrop-filter: blur(15px);
+  box-shadow: 
+    0 10px 36px rgba(45, 27, 105, 0.35),
+    0 0 20px rgba(255, 20, 147, 0.1),
+    0 0 15px rgba(0, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
-.card h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.25rem;
-  font-weight: 600;
+.card:hover::before {
+  opacity: 0.4;
 }
 
-.card p {
-  font-size: 0.9rem;
-  opacity: 0.8;
+.cardContent {
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 200px;
+}
+
+.cardIcon {
+  font-size: 2.5rem;
+  color: #ff1493;
+  text-shadow: 
+    0 0 10px #ff1493,
+    0 0 20px #ff1493;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+.cardTitle {
+  font-family: var(--font-geist-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0;
+  text-shadow: 
+    2px 2px 0 #ff1493,
+    -1px -1px 0 #00ffff;
+}
+
+.cardDescription {
+  font-size: 0.95rem;
   line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  flex: 1;
+}
+
+.cardFooter {
+  font-family: var(--font-geist-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff;
+  letter-spacing: 0.15em;
+  margin-top: auto;
+}
+
+.footer {
+  font-family: var(--font-geist-mono);
+  text-align: center;
+  padding: 2rem 0;
+  color: #ff1493;
+  text-shadow: 0 0 10px #ff1493;
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 10;
+  margin-top: 3rem;
 } 
